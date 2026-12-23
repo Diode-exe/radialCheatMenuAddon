@@ -17,8 +17,12 @@ function M.onUpdate()
 
   if im.BeginTabBar("CheatMenuTabBar") then
     if im.BeginTabItem("Power") then
+      if _G.CheatMenu_StickyGrip == nil then _G.CheatMenu_StickyGrip = im.BoolPtr(false) end
+      if im.Checkbox("Hill Climb Assist", _G.CheatMenu_StickyGrip) then
+        log("I", "radialCheatMenuAddon", "Hill Climb Assist option created")
+      end
+
       -- Power tab content goes here
-      -- log("I", "radialCheatMenuAddon", "Power tab opened")
       im.EndTabItem()
     end
   end
